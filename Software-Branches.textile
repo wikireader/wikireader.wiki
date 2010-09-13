@@ -1,6 +1,7 @@
 h1. Branch: master
 
-This is the current development branch. 
+This is the current development branch.
+Please look at "dev.thewikireader.com":http://dev.thewikireader.com/ for some information.
 
 h2. Recent changes
 

@@ -6,12 +6,12 @@ This tool chain is based on the following specific versions:
 # gcc-3.3.2
 # binutils-2.10.1
 
-The master Makefile will download the appropriate archives then patch and build the assembler, linker, compiler and associated utilities.  At present there is a problem if this is done on a 64 bit platform as the cross compiler will output 64 bit values which are unacceptable on the 32 bit MCU.  The recommendation is to use 32 bit "Linux":http://www.linux.org/ host or a chrooted 32 bit Linux system to build the compiler.
+The master Makefile will download the appropriate archives then patch and build the assembler, linker, compiler and associated utilities.  At present there is a problem if this is done on a 64 bit platform as the cross compiler will output 64 bit values which are unacceptable on the 32 bit MCU.  The recommendation is to use a 32 bit "Linux":http://www.linux.org/ host or a chrooted 32 bit Linux system to build the compiler.
 There is documentation in the source repository to show how to do this using schroot. 
 
 h2. Build System
 
-As mentioned above there is a master Makefile this is used to build all parts of the system; the most important targets can be listed by:
+As mentioned above there is a master Makefile that is used to build all parts of the system; the most important targets can be listed by:
 
 <pre>
 <code>
@@ -19,18 +19,18 @@ As mentioned above there is a master Makefile this is used to build all parts of
 </code>
 </pre>
 
-The _mahatma_ target build the main wiki reader application program in samo-lib/mahatma.elf this is copied to an SD card as KERNEL.ELF along with the data files created by the _index_, _parse_, _render_ and _combine_ targets from the source XML files.  The boot sequence described below will run this program. 
+The _mahatma_ target builds the main wiki reader application program in samo-lib/mahatma.elf. This is copied to an SD card as KERNEL.ELF along with the data files created by the _index_, _parse_, _render_ and _combine_ targets from the source XML files.  The boot sequence described below will run this program. 
 
 
 h2. Boot Sequence
 
-The code for the bootstrap is contained in the samo-lib/mbr directory and consists of a 512 byte boot loader and several overlay applications.  The MCU is configured to boot from its SPI port, upon reset the internal ROM on the MCU chip will configure the the SPI port and issue a standard read command to retieve bytes 1..512 from the SPI FLASH ROM and store in bytes 0..255 of its internal 8kB SRAM. This program (mbr.c) is a simple overlay loader and treats the 64kB FLASH ROM a 8 * 8kB partitions. This loader will load starting at offset 0x300 in the  artition to internal ram at 0x200.  Control is transferred to 0x200 to run the overlay and the return value of the overlay indicated which partition (0..7) to run next.
+The code for the bootstrap is contained in the samo-lib/mbr directory and consists of a 512 byte boot loader and several overlay applications.  The MCU is configured to boot from its SPI port, upon reset the internal ROM on the MCU chip will configure the SPI port and issue a standard read command to retrieve bytes 1..512 from the SPI FLASH ROM and store in bytes 0..255 of its internal 8kB SRAM. This program (mbr.c) is a simple overlay loader and treats the 64kB FLASH ROM a 8 * 8kB partitions. This loader will load starting at offset 0x300 in the  partition to internal ram at 0x200.  Control is transferred to 0x200 to run the overlay and the return value of the overlay indicates which partition (0..7) to run next.
 
-This overlay loading allows a larger program than would fit in the 8kB internal SRAM.  The SDRAM has not been initialised at this point so cannot be used to run the initial program.
+This overlay loading allows a larger program than would fit in the 8kB internal SRAM.  The SDRAM has not been initialized at this point so it cannot be used to run the initial program.
 
 h3. Overlay 0 (menu.c)
 
-This will display the splash screen (or low battery screen), check for serial console response. If no console response then load overlay 1 passing it a code base on any function keys pressed. If console response then scan partitions 1..7 and display any menu entries they contain. Menu entries starting at offset zero in the partitions are displayed on the console and assigned a single letter sending that letter allows the corresponding program to be run.
+This will display the splash screen (or low battery screen) and check for serial console response. If no console responds, then load overlay 1 passing it a code base on any function keys pressed. If a console responds then scan partitions 1..7 and display any menu entries they contain. Menu entries starting at offset zero in the partitions are displayed on the console and assigned a single letter sending that letter allows the corresponding program to be run.
 
 h3. Overlay 1 (fileloader.c)
 

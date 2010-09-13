@@ -57,11 +57,15 @@ h2. Analog I/O
 
 h2. Debug connector
 * 8 pads under a seal in the battery compartment
-* starting form the ro nearest the batteries, left to right
+** The test jig connects to these using spring loaded test probes
+* starting form the row nearest the batteries, left to right the signals are:
 ** 1st row: [BAT-] [PROG] [VSS] RXD]
 ** 2nd row [BAT+] [3.3V] [RESET] [TXD]
-* PROG, RESET, RXD, TXD are all 3.3V signals
+* PROG, RESET, RXD, TXD are all 3.3V signals referenced to VSS
 * RESET -> VSS for power on reset
 * PROG -> VSS and use flash07 to reprogram FLASH ROM
 * BATT+/- for external 3 volt power supply
+* 3.3V is the internal regulated power rail, it could power a 3.3V RS232 converter chip
+* Do not inject power into the 3.3V PI, it is output only
 * RXD/TXD are set to 19200 8N1 by mbr
+* BAT- is not the same as VSS

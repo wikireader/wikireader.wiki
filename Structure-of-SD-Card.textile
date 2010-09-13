@@ -1,0 +1,11 @@
+h2. Single language version
+
+All files are in the root directory of the SD card
+
+h2. Multiple Language Version
+
+* Programs are in the root
+* Forth related items (*.4??) are in the root
+* Fonts (*.bmf) are in the root
+* ??pedia subdirectories contain the data (wiki*.*)
+* ??pedia/wiki.nls is the language specific messages file (plain text "key=message")

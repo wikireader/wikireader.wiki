@@ -1,6 +1,6 @@
 h2. Cross Compiler
 
-p<. The cross compiler is based on a version of "GNU":http://www.gnu.org "GCC":http://gcc.gnu.org and a cross assembler based on "binutils":http://www.gnu.org/software/binutils/ .  Patches for the "S1C33":http://www.epson.jp/device/semicon_e/product/mcu/32bit/ architechture are originally provided by "Epson":http://www.epson.jp and further modified by "Openmoko":http://www.openmoko.com.
+p<. The cross compiler is based on a version of "GNU":http://www.gnu.org "GCC":http://gcc.gnu.org and a cross assembler based on "binutils":http://www.gnu.org/software/binutils/ .  Patches for the "S1C33":http://www.epson.jp/device/semicon_e/product/mcu/32bit/ architecture are originally provided by "Epson":http://www.epson.jp and further modified by "Openmoko":http://www.openmoko.com.
 
 This tool chain is based on the following specific versions:
 # gcc-3.3.2
@@ -50,7 +50,7 @@ h2. Application Loaded
 The normal situation is for the boot sequence above to load the KERNEL.ELF program into the SDRAM.  This program is written in C and compiled with the cross compiler described above.  It is made up from the following low-level parts in samo-lib:
 
 * mahatma - the startup code
-* drivers - low-level drivers for Capacitive TouchPanel, Function Keys, SPI etc.
+* drivers - low-level drivers for Capacitive Touch Panel, Function Keys, SPI etc.
 * fatfs - an implementation of FAT32 from "elm-chan.org":http://elm-chan.org/fsw/ff/00index_e.html
 
 The high level application is in the wiki-app directory
@@ -62,7 +62,18 @@ This means that any correctly cross-compiled application name KERNEL.ELF will be
 
 h2. Test Programs
 
-There are some test programs also included on the standard SD card these come from the samo-lib/forth directory.  The Forth interpreter is written in "Forth":http://www.forth.org/ and cross compiled using "gforth"http://www.gnu.org/software/gforth/ using a meta-compiler included in the samo-lib/forth directory.  The test programs are all included in source form and are compiled by the FORTH.ELF program directly on the device.  A simple touch menu is included to select one of these programs, it list *.4MU files which include appropries *.4TH files.
+There are some test programs also included on the standard SD card these come from the samo-lib/forth directory.  The Forth interpreter is written in "Forth":http://www.forth.org/ and cross compiled using "gforth"http://www.gnu.org/software/gforth/ using a meta-compiler included in the samo-lib/forth directory.  The test programs are all included in source form and are compiled by the FORTH.ELF program directly on the device.  A simple touch menu is included to select one of these programs, this lists up to  a maximum of one screen full of *.4MU.  
+
+The *.4MU files usually just contain a few 'include filename.4th' lines followed by the word to run.
+
+Most of the actual Forth code is contained in various *.4TH files; the reason to do this is so that one or more *.4TH files can be shared by several different *.4MU programs.  There is nothing special about any of these files they are plain ASCII text and can be modified with any suitable plain text editor.
+
+For a simple example look at these two files:
+
+* samo-lib/forth/programs/line.4mu
+* samo-lib/forth/programs/line.4th
+
+These form a simple line drawing example and show how to construct a basic event loop waiting for CTP touches or key events.
 
 The calc program in this menu is the source code form of the CALC.ELF that is also on the standard SD card.
 

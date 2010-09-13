@@ -3,3 +3,4 @@ Welcome to the wikireader wiki!
 [[Hardware Specifications]]
 [[Software Information]]
 [[Building From Source]]
+[[Structure Of SD Card]]

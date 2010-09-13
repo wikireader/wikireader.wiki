@@ -2,4 +2,4 @@ Welcome to the wikireader wiki!
 
 [[Hardware Specifications]]
 [[Software Information]]
-[[Building from source]]
+[[Building From Source]]

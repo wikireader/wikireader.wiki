@@ -42,7 +42,7 @@ h2. Touch screen
 * GPIO touch down indication
 
 h2. MicroSD card socket
-* Suports SD and SDHC cards (512MB, 4GB, 8GB)
+* Suports SD and SDHC cards (512MB, 2GB, 4GB, 8GB, 16GB)
 * Buffered connection to MCU SPI interface
 * Power controlled by MCU GPIO
 

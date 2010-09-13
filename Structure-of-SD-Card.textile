@@ -9,3 +9,4 @@ h2. Multiple Language Version
 * Fonts (*.bmf) are in the root
 * XXpedia subdirectories contain the data (wiki*.*) (XX = en, es, de, fr ...  see wiki-app/wiki_info.c)
 * XXpedia/wiki.nls is the language specific messages file (plain text "key=message")
+* XXpedia/wiki.ftr  contains the date of the original wiki XML dump

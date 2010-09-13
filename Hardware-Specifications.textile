@@ -1,43 +1,67 @@
-The WikiReader contains the following major hardware components
+h1. The WikiReader contains the following major hardware components
 
-# Power supply converter
-## Input Range 2.1 to 3.4 volts
-## Power source 2 * AAA batteries
-## Short press (< 1s) power button for ON
-## Long press (> 2s) power button for OFF
-## GPIO monitor of power switch
-## GPIO controlled shutdown
-# Single chip "Epson":http://www.epson.jp "S1C33E07":http://www.epson.jp/device/semicon_e/product/mcu/32bit/ Micro controller
-## Internal RAM areas
-## LCD controller
-## "S1C33 family":http://www.epson.jp/device/semicon/product/mcu/32bit/ RISC core
-## SPI interface
-## Serial interfaces
-## GPIO interfaces
-## Keypad interface
-## ADC inputs and PWM output
-# SDRAM (up to 32MB supported)
-## Bus width 16 bit
-## 4 bank device
-# SPI 64kB FLASH
-## In-circuit reprogrammable
-## Connected to MCU SPI interface
-## MCU configured to boot from SPI
-# Monochrome LCD module
-## Resolution: 240 * 208 pixels
-## Level converters on LCD module
-## 4 bit interface to MCU LCD controller
-# Capacitive Touch Panel
-## Data sent via asynchronous serial protocol
-## GPIO touch down indication
-# MicroSD card socket
-## Suports SD and SDHC cards (512MB, 4GB, 8GB)
-## Buffered connection to MCU SPI interface
-## Power controlled by MCU GPIO
-# Three function keys
-## Connected to MCU keypad interface
-# Analog I/O
-## Battery voltage (ADC in)
-## LCD voltage (ADC in)
-## Thermistor (ADC in)
-## Contrast control (PWM out)
+h2. Power supply converter
+* Input Range 2.1 to 3.4 volts
+* Power source 2 * AAA batteries
+* Short press (< 1s) power button for ON
+* Long press (> 2s) power button for OFF
+* GPIO monitor of power switch
+* GPIO controlled shutdown
+
+h2. Processor
+* Single chip "Epson":http://www.epson.jp "S1C33E07":http://www.epson.jp/device/semicon_e/product/mcu/32bit/ Micro controller
+* Internal RAM areas (8kB, 2kB)
+* LCD controller with frame buffer
+* "S1C33 family":http://www.epson.jp/device/semicon/product/mcu/32bit/ RISC core
+* SPI interface
+* Serial interfaces
+* GPIO interfaces
+* Keypad interface (change of state detector)
+* ADC inputs and PWM output
+
+h2. SDRAM
+* up to 32MB supported
+* Bus width 16 bit
+* 4 bank device
+
+h2. Boot ROM
+* SPI 64kB FLASH
+* In-circuit reprogrammable
+* Connected to MCU SPI interface
+* MCU configured to boot from SPI
+
+h2. LCD Display Module
+* Monochrome LCD module
+* Resolution: 240 * 208 pixels
+* Level converters on LCD module
+* 4 bit interface to MCU LCD controller
+
+h2. Touch screen
+* Capacitive Touch Panel
+* Data sent via asynchronous serial protocol
+* GPIO touch down indication
+
+h2. MicroSD card socket
+* Suports SD and SDHC cards (512MB, 4GB, 8GB)
+* Buffered connection to MCU SPI interface
+* Power controlled by MCU GPIO
+
+h2. Three function keys
+* Connected to MCU keypad interface
+
+h2. Analog I/O
+* Battery voltage (ADC in)
+* LCD voltage (ADC in)
+* Thermistor (ADC in)
+* Contrast control (PWM out)
+
+h2. Debug connector
+* 8 pads under a seal in the battery compartment
+* starting form the ro nearest the batteries, left to right
+** 1st row: [BAT-] [PROG] [VSS] RXD]
+** 2nd row [BAT+] [3.3V] [RESET] [TXD]
+* PROG, RESET, RXD, TXD are all 3.3V signals
+* RESET -> VSS for power on reset
+* PROG -> VSS and use flash07 to reprogram FLASH ROM
+* BATT+/- for external 3 volt power supply
+* RXD/TXD are set to 19200 8N1 by mbr

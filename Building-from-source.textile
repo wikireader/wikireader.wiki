@@ -1,0 +1,8 @@
+The following partial build was done on Ubuntu 9.04
+
+# Install the following dependencies (sudo aptitude install <package>):
+* flex
+* netpbm
+* python-gd
+* gawk
+# uncomment <code>#define BOARD_SAMO_A1 1</code> in <code>samo-lib/include/config.h</code>

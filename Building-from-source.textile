@@ -19,3 +19,8 @@ h1. Please refer to the following files instead
 Notes:
 # Use 32 bit Linux (or 32 bit chroot)
 # use BOARD_SAMO_V1  as the config.h setting
+
+Here are the packages necessary for building:
+<pre>apt-get install python-gd gawk gforth flex bison m4
+apt-get install netpbm qt4-qmake libqt4-dev wget
+apt-get install python-serial sqlite3 php5-cli python-dev</pre>

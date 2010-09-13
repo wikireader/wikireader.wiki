@@ -76,3 +76,7 @@ h2. Dimensions
 * Height: 100 mm
 * Depth: 20 mm
 * Weight: 120g
+
+h2. Board, inside the Wikireader
+
+!http://img294.imageshack.us/img294/6880/wikireaderinside.png!

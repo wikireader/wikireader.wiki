@@ -69,3 +69,9 @@ h2. Debug connector
 * Do not inject power into the 3.3V PI, it is output only
 * RXD/TXD are set to 19200 8N1 by mbr
 * BAT- is not the same as VSS
+
+h2. Dimensions
+* Width: 100 mm
+* Height: 100 mm
+* Depth: 20 mm
+* Weight: 120g

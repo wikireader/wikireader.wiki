@@ -1,0 +1,37 @@
+The WikiReader contains the following major hardware components
+
+# Power supply converter
+## Input Range 2.1 to 3.4 volts
+## Power source 2 * AAA batteries
+## Short press (< 1s) power button for ON
+## Long press (> 2s) power button for OFF
+## GPIO monitor of power switch
+## GPIO controlled shutdown
+# Single chip "Epson":http://www.epson.jp S1C33E07 Micro controller
+## Internal RAM areas
+## LCD controller
+## "S1C33 family":http://www.epson.jp/device/semicon/product/mcu/32bit/ RISC core
+## SPI interface
+## Serial interfaces
+## GPIO interfaces
+## Keypad interface
+# SDRAM (up to 32MB supported)
+## Bus width 16 bit
+## 4 bank device
+# SPI 64kB FLASH
+## In-circuit reprogrammable
+## Connected to MCU SPI interface
+## MCU configured to boot from SPI
+# Monochrome LCD module
+## Resolution: 240 * 208 pixels
+## Level converters on LCD module
+## 4 bit interface to MCU LCD controller
+# Capacitive Touch Panel
+## Data sent via asynchronous serial protocol
+## GPIO touch down indication
+# MicroSD card socket
+## Suports SD and SDHC cards (512MB, 4GB, 8GB)
+## Buffered connection to MCU SPI interface
+## Power controlled by MCU GPIO
+# Three function keys
+## Connected to MCU keypad interface

@@ -6,3 +6,7 @@ The following partial build was done on Ubuntu 9.04
 * python-gd
 * gawk
 # uncomment <code>#define BOARD_SAMO_A1 1</code> in <code>samo-lib/include/config.h</code>
+
+This got me as far as the error:
+<pre>c33-epson-elf-ld -T application.lds -o file-loader.elf -static --strip-all -s --no-gc-sections -N -L/home/jshaw/wikireader-wikireader-c2586a8/samo-lib/mini-libc file-loader.o misc.o elf32.o /home/jshaw/wikireader-wikireader-c2586a8/samo-lib/fatfs/lib/read-only/libtinyfat.a /home/jshaw/wikireader-wikireader-c2586a8/samo-lib/drivers/lib/libdrivers.a /home/jshaw/wikireader-wikireader-c2586a8/samo-lib/mini-libc/lib/libc.a /home/jshaw/wikireader-wikireader-c2586a8/host-tools/toolchain-install/lib/gcc-lib/c33-epson-elf/3.3.2/libgcc.a -Map file-loader.map
+c33-epson-elf-ld: address 0x2058 of file-loader.elf section .text is not within region a0ram</pre>

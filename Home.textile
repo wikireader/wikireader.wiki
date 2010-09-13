@@ -1,5 +1,6 @@
 Welcome to the wikireader wiki!
 
+[[Software Branches]]
 [[Hardware Specifications]]
 [[Software Information]]
 [[Building From Source]]

@@ -1,0 +1,69 @@
+h2. Cross Compiler
+
+p<. The cross compiler is based on a version of "GNU":http://www.gnu.org "GCC":http://gcc.gnu.org and a cross assembler based on "binutils":http://www.gnu.org/software/binutils/ .  Patches for the "S1C33":http://www.epson.jp/device/semicon/product/mcu/32bit/ architechture are originally provided by "Epson":http://www.epson.jp and further modified by "Openmoko":http://www.openmoko.com.
+
+This tool chain is based on the following specific versions:
+# gcc-3.3.2
+# binutils-2.10.1
+
+The master Makefile will download the appropriate archives then patch and build the assembler, linker, compiler and associated utilities.  At present there is a problem if this is done on a 64 bit platform as the cross compiler will output 64 bit values which are unacceptable on the 32 bit MCU.  The recommendation is to use 32 bit "Linux":http://www.linux.org/ host or a chrooted 32 bit Linux system to build the compiler.
+There is documentation in the source repository to show how to do this using schroot. 
+
+h2. Build System
+
+As mentioned above there is a master Makefile this is used to build all parts of the system; the most important targets can be listed by:
+
+<pre>
+<code>
+  make help
+</code>
+</pre>
+
+The _mahatma_ target build the main wiki reader application program in samo-lib/mahatma.elf this is copied to an SD card as KERNEL.ELF along with the data files created by the _index_, _parse_, _render_ and _combine_ targets from the source XML files.  The boot sequence described below will run this program. 
+
+
+h2. Boot Sequence
+
+The code for the bootstrap is contained in the samo-lib/mbr directory and consists of a 512 byte boot loader and several overlay applications.  The MCU is configured to boot from its SPI port, upon reset the internal ROM on the MCU chip will configure the the SPI port and issue a standard read command to retieve bytes 1..512 from the SPI FLASH ROM and store in bytes 0..255 of its internal 8kB SRAM. This program (mbr.c) is a simple overlay loader and treats the 64kB FLASH ROM a 8 * 8kB partitions. This loader will load starting at offset 0x300 in the  artition to internal ram at 0x200.  Control is transferred to 0x200 to run the overlay and the return value of the overlay indicated which partition (0..7) to run next.
+
+This overlay loading allows a larger program than would fit in the 8kB internal SRAM.  The SDRAM has not been initialised at this point so cannot be used to run the initial program.
+
+h3. Overlay 0 (menu.c)
+
+This will display the splash screen (or low battery screen), check for serial console response. If no console response then load overlay 1 passing it a code base on any function keys pressed. If console response then scan partitions 1..7 and display any menu entries they contain. Menu entries starting at offset zero in the partitions are displayed on the console and assigned a single letter sending that letter allows the corresponding program to be run.
+
+h3. Overlay 1 (fileloader.c)
+
+This will load one of three files from the SD card depending on the code it receieve from the menu program A the time of writing these are:
+
+* no buttons pressed loads KERNEL.ELF - This is the normal situation
+* search pressed loads FORTH.ELF
+* history pressed loads CALC.ELF
+
+h3. Overlays 2..7
+
+These will contains various test programs used during production and hardware development.They consist of LCD, Function Key and Memory (SDRAM) tests.  These can only be accessed from the console menu.   The console port can be accessed without opening the case by removing a seal from inside the battery compartment; this port also can be used with the host-tools/flash07 a program written in "Python"http://www.python.org to reprogram the FLASH ROM.
+
+
+h2. Application Loaded
+
+The normal situation is for the boot sequence above to load the KERNEL.ELF program into the SDRAM.  This program is written in C and compiled with the cross compiler described above.  It is made up from the following low-level parts in samo-lib:
+
+* mahatma - the startup code
+* drivers - low-leve drivers for Capacitive TouchPanel, Function Keys, SPI etc.
+* fatfs - an implementation of FAT32 from "elm-chan.org":http://elm-chan.org/fsw/ff/00index_e.html
+
+The high level application is in the wiki-app directory
+
+Once the application is loaded it has full access to the system, the boot loader in the internal 8kB SRAM is overwritten and the SPI is switched to the SD card interface, and no further use is made of the the FLASH ROM or any of the boot code.  The application will use the internal SRAM to ost the suspend routine, to allow the SDRAM to remain in low power mode as much as possible to conserve the battery.
+
+This means that any correctly cross-compiled application name KERNEL.ELF will be loaded an run without needing to update the FLASH, only a change of SD card containing it and its associated data files. 
+
+
+h2. Test Programs
+
+There are some test programs also included on the standard SD card these come from the samo-lib/forth directory.  The Forth interpreter is written in "Forth":http://www.forth.org/ and cross compiled using "gforth"http://www.gnu.org/software/gforth/ using a meta-compiler included in the samo-lib/forth directory.  The test programs are all included in source form and are compiled by the FORTH.ELF program directly on the device.  A simple touch menu is included to select one of these programs, it list *.4MU files which include appropries *.4TH files.
+
+The calc program in this menu is the source code form of the CALC.ELF that is also on the standard SD card.
+
+The forth interpreter also supports the console port and can be used interactively via this port, this is used to support scripted testing during production.  The test programs can also be run to verify the hardware of the complete device.

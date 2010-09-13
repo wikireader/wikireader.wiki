@@ -1,6 +1,6 @@
 h2. Cross Compiler
 
-p<. The cross compiler is based on a version of "GNU":http://www.gnu.org "GCC":http://gcc.gnu.org and a cross assembler based on "binutils":http://www.gnu.org/software/binutils/ .  Patches for the "S1C33":http://www.epson.jp/device/semicon/product/mcu/32bit/ architechture are originally provided by "Epson":http://www.epson.jp and further modified by "Openmoko":http://www.openmoko.com.
+p<. The cross compiler is based on a version of "GNU":http://www.gnu.org "GCC":http://gcc.gnu.org and a cross assembler based on "binutils":http://www.gnu.org/software/binutils/ .  Patches for the "S1C33":http://www.epson.jp/device/semicon_e/product/mcu/32bit/ architechture are originally provided by "Epson":http://www.epson.jp and further modified by "Openmoko":http://www.openmoko.com.
 
 This tool chain is based on the following specific versions:
 # gcc-3.3.2

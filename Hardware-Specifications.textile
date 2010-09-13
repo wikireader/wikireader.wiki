@@ -66,9 +66,10 @@ h2. Debug connector
 * PROG -> VSS and use flash07 to reprogram FLASH ROM
 * BATT+/- for external 3 volt power supply
 * 3.3V is the internal regulated power rail, it could power a 3.3V RS232 converter chip
-* Do not inject power into the 3.3V PI, it is output only
+* Do not inject power into the 3.3V Pin, it is output only
 * RXD/TXD are set to 19200 8N1 by mbr
 * BAT- is not the same as VSS
+* Test pin spacing: 2mm centre to centre
 
 h2. Dimensions
 * Width: 100 mm

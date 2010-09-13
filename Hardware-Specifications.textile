@@ -7,7 +7,7 @@ The WikiReader contains the following major hardware components
 ## Long press (> 2s) power button for OFF
 ## GPIO monitor of power switch
 ## GPIO controlled shutdown
-# Single chip "Epson":http://www.epson.jp S1C33E07 Micro controller
+# Single chip "Epson":http://www.epson.jp "S1C33E07": http://www.epson.jp/device/semicon_e/product/mcu/32bit/ Micro controller
 ## Internal RAM areas
 ## LCD controller
 ## "S1C33 family":http://www.epson.jp/device/semicon/product/mcu/32bit/ RISC core

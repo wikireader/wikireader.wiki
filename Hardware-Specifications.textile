@@ -58,7 +58,7 @@ h2. Analog I/O
 h2. Debug connector
 * 8 pads under a seal in the battery compartment
 ** The test jig connects to these using spring loaded test probes
-* starting form the row nearest the batteries, left to right the signals are:
+* starting from the row nearest the batteries, left (near SD Card) to right the signals are:
 ** 1st row: [BAT-] [PROG] [VSS] RXD]
 ** 2nd row [BAT+] [3.3V] [RESET] [TXD]
 * PROG, RESET, RXD, TXD are all 3.3V signals referenced to VSS

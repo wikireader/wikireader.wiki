@@ -1,4 +1,4 @@
 Welcome to the wikireader wiki!
 
-"Hardware Specifications":hardware-specifications
-"Software Information":software-information
+[[Hardware Specifications]]
+[[Software Information]]

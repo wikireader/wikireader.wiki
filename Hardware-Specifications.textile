@@ -15,6 +15,7 @@ The WikiReader contains the following major hardware components
 ## Serial interfaces
 ## GPIO interfaces
 ## Keypad interface
+## ADC inputs and PWM output
 # SDRAM (up to 32MB supported)
 ## Bus width 16 bit
 ## 4 bank device
@@ -35,3 +36,8 @@ The WikiReader contains the following major hardware components
 ## Power controlled by MCU GPIO
 # Three function keys
 ## Connected to MCU keypad interface
+# Analog I/O
+## Battery voltage (ADC in)
+## LCD voltage (ADC in)
+## Thermistor (ADC in)
+## Contrast control (PWM out)

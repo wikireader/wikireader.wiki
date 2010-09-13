@@ -1,0 +1,12 @@
+h1. Branch: master
+
+This is the current development branch. 
+
+h2. Recent changes
+
+Modified file formats to support inter-languages links (links to the same article in other languages).
+Change to font file header for better inter character spacing
+
+h1. Branch: format-one
+
+This a marker for the current file format in case any minor patches are required.

@@ -1,11 +1,9 @@
 h1. The build process is documented in the following files
 
 * doc/QuickStart
-* doc/Using-schroot.text
 
 h2. Notes
 
-# Use 32 bit Linux (or 32 bit chroot) for running the cross builds
 # install these packages for building:<pre>apt-get install python-gd gawk gforth flex bison m4
 apt-get install netpbm qt4-qmake libqt4-dev wget
 apt-get install python-serial sqlite3 php5-cli python-dev</pre>

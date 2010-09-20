@@ -1,0 +1,25 @@
+h2. Building a simple test file
+
+Use the following command to build a test file:
+<pre>make WORKDIR=work DESTDIR=image \
+    XML_FILES='XML-Licenses/en/license.xml XML-Licenses/en/terms.xml xml-file-samples/japanese_architects.xml' \
+    createdirs cleandirs iprc</pre>
+
+to add fonts and other files to make complete image:
+<pre>  make DESTDIR=image fonts-install</pre>
+
+to test in simulator:
+<pre>  make DESTDIR=image sim4</pre>
+
+h2. Building using multi-core using Run script
+
+Example with Welsh wikipedia:
+<pre>  ln -s /path/to/cywiki-20100613-pages-articles.xml cywiki-pages-articles.xml
+  ./script/Run --machines=1 --parallel=4 --farm=1 cy
+  make WORKDIR=work DESTDIR=image combine install</pre>
+This is assuming one machine with 4 cores.
+
+When using more than one machine it is necessary to copy all the separate word and image directories
+to one on the machines and then do the combine/install steps to build a complete image.
+
+See also: script/Copy and scripts/progress

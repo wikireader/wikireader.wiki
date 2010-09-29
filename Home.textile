@@ -5,3 +5,4 @@ Welcome to the wikireader wiki!
 [[Software Information]]
 [[Building From Source]]
 [[Structure Of SD Card]]
+[[Grifo kernel]]

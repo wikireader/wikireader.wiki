@@ -1,9 +1,10 @@
 # Features
 
-* Separate kernel and application files
+* Separate kernel and application binaries
 * Simple API for application program in: `grifo.h`
 * Fixed ABI for separate kernel/application updates
-* Event queue mechanism with option for low power standby while waiting
+* Event queue mechanism with option for low power standby while waiting for the next event, and a callback to capture the timeout
+(allows for saving unsaved data before power off)
 * Text output to LCD
 * File/directory handling for SD card
 * Watchdog timer auto power off
@@ -13,9 +14,10 @@
 * Hardware initialisation
 * Run the command: `init.app auto-boot grifo-kernel`
 * init.app runs
-* There are three possible exit results
-   * Power off
-   * Reboot
+* All files are closed on return
+* One of three possible actions occurs depending on the value returned to the kernel:
+   * Power off 
+   * Reboot - eqivalent to power on reset
    * Run: `init.app restart grifo-kernel`
 
 # Initial application: init.app
@@ -26,6 +28,9 @@
 * if not the first 9 items are displayed as a graphic menu
 
 # Program code from examples/hello
+
+This displays a message on the LCD and on the console serial port,
+then displays the command line arguments provided by `init.app`.
 
 ```c
 #include <grifo.h>

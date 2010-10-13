@@ -98,8 +98,7 @@ e.g. for German Wikipedia:
 
 Note that the date in the actual data file name is extracted and used to create WIKI.FTR
 
-In this case the "current directory" is the checked out wikireader directory in the current scripts this is `samo`
-(`ln -s wikireader samo` as a work around)
+In this case the "current directory" is the checked out wikireader directory.
 
 ## configuration of the servers
 

@@ -111,6 +111,15 @@ Each server has the following characteristics:
 * each having a copy of the XML files and the symlinks installed (e.g. `progress -Len -x -Lja -x -Len:quote -x`) 
 * screen is running (`progress -N`)
 
+The configuration is in the `progress` script in a function called `set_farm()`.
+Here is one of the configurationsL
+
+```sh
+    combine_host="3"                           # suffix number of the host to to the combine process
+    render_host='--host=simul3'                # the "maximum host"  i.e. specifies simul1, simul2 and simul3
+    run_parallel="--machines=3 --parallel=12"  # there are three machines and each machine has 12 threads (actually 6 core + HT)
+```
+
 ## some commands
 
 ```sh

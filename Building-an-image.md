@@ -28,7 +28,7 @@ Here is the command to perform these operations
 
 ```sh
 $ make XML_FILES='XML-Licenses/en/license.xml XML-Licenses/en/terms.xml xml-file-samples/classical_composers.xml'\
-    WORKDIR=work DESTDIR=image WIKI_LANGUAGE=en cleandirs create dirs iprc
+    WORKDIR=work DESTDIR=image WIKI_LANGUAGE=en cleandirs createdirs iprc
 ```
 
 Note that `iprc` in the above command is the same as `index parse render combine`
@@ -39,7 +39,7 @@ To complete the image it is necessary to add the program, fonts and other items 
 $ make DESTDIR=image install
 ```
 
-To check that this image works the simulator can be run:
+To check that this image works the simulator can be run using:
 
 ```sh
 make DESTDIR=image sim4

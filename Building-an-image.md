@@ -69,7 +69,7 @@ so there are some scripts to simplify this process. These are:
 
 * `scripts/Run` the primary script that runs on each machine to parameters to this script identify how many machines
 are in the set, the number of threads available and which machine of the set it is. The remainder of the command specifies which languages
-to process. This script make some assumptions about the location and naming of the data files.
+to process. 
 
 * `scripts/progress`  an interface script to allow starting stopping and monitoring of the the set of running servers
 
@@ -84,3 +84,14 @@ so that the `combine` operation as described in the previous section can be pref
 * `scripts/AnalyseLog` this is run on each machine by `progress` to extract summary information from log files created
 by the running servers.  The log files are confusing to read since there are many parallel makes running on each server
 writing to a single log files. This script formats this in a readable form and gives an estimated completion time.
+
+## Notes:
+
+The `Run`  script make some assumptions about the location and naming of the data files. It assumes the
+XML-licenses/${language} will contain license.xml and terms.xml and that for each language the is a symlink to the actual data file
+
+e.g. for German Wikipedia:
+
+  `dewiki-pages-articles.xml -> ../dewiki-20100925-pages-articles.xml`
+
+In this case the "current directory" is the checked out wikireader directory in the current scripts this is `samo`

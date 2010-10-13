@@ -94,4 +94,32 @@ e.g. for German Wikipedia:
 
   `dewiki-pages-articles.xml -> ../dewiki-20100925-pages-articles.xml`
 
+Note that the date in the actual data file name is extracted and used to create WIKI.FTR
+
 In this case the "current directory" is the checked out wikireader directory in the current scripts this is `samo`
+(`ln -s wikireader samo` as a work around)
+
+## configuration of the servers
+
+Each server has the following characteristics:
+
+* a hostnames that differ only in their numeric suffix e.g. render1, render2, ...
+* the same user (currently `wr`) with ssh public key access form a separate control machine.
+* one of the machines designated as the `combine_host` this accumulates a full set of files so may need more disk space.
+* ssh public key access from all machines to the `combine_host`
+* each machine installed witth Ubuntu server plus all the relevant packages ie. `make requirements` must not produce missing packages errors.
+* each having a copy of the XML files and the symlinks installed (e.g. `progress -Len -x -Lja -x -Len:quote -x`) 
+* screen is running (`progress -N`)
+
+## some commands
+
+```sh
+$ progress -p                              # make sure noting is running by looking at process list
+$ progress -r fr,de,en:quote               # queue up frpedia depedia and en-quotes
+$ progress -Lfr -a                         # check progress
+$ progress -Lde -a -Len:quote -a           # check progress
+$ progress -p                              # make sure noting is running by looking at process list
+$ progress -Lfr -c -G -Lde -c -G           # combine and retrieve some files
+$ make WIKI_LANGUAGE=de install            # add fonts etc.
+$ make WIKI_LANGUAGE=de sim4               # run simulator to test
+```

@@ -6,3 +6,4 @@ Welcome to the wikireader wiki!
 [[Building From Source]]
 [[Structure Of SD Card]]
 [[Grifo kernel]]
+[[Building an Image]]

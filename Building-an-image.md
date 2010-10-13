@@ -4,25 +4,27 @@ The sequence of commands to build an image involves obtaining a wiki XML
 dump file and uncompressing it if necessary.  To start try using one of the sample files,
 three source XML files are normally required by this process, they are:
  
-1. An XML file containing just one article describing the
-license for the data.  The file for Wikipedia data is in: `XML-Licenses/en/license.xml`
 
-2. An XML file containing just one article describing the
-terms of use for the data.  The file for Wikipedia data is in: `XML-Licenses/en/terms.xml`
+1. An XML file containing just one article describing the license for the data.
+    * The file for Wikipedia data is in: `XML-Licenses/en/license.xml`
 
-3. The XML file containing all the articles required.  There is a sample in: `xml-file-samples/classical_composers.xm`l
+1. An XML file containing just one article describing the terms of use for the data.
+    * The file for Wikipedia data is in: `XML-Licenses/en/terms.xml`
+
+1. The XML file containing all the articles required.
+    * There is a sample in: `xml-file-samples/classical_composers.xm`l
 
 These data files are now process through four steps to produce the the set of data and index files:
 
 1. Index  to determine all article titles, detect redirected article and build the search index files (.FND, .PFX).
 
-2. Parse to convert the individual article XML data to HTML using a slightly modified version
+1. Parse to convert the individual article XML data to HTML using a slightly modified version
 of the MediaWiki PHP code
 
-3. Render the HTML data to produce the rendered data (.DAT} and offset files (.idx-tmp). The offset
+1. Render the HTML data to produce the rendered data (.DAT} and offset files (.idx-tmp). The offset
 files do not end up on the SD Card.
 
-4. Convert the offset files to an article index file (.IDX)
+1. Convert the offset files to an article index file (.IDX)
 
 Here is the command to perform these operations
 

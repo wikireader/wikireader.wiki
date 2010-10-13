@@ -124,11 +124,11 @@ Here is one of the configurationsL
 ## some commands
 
 ```sh
-$ progress -p                              # make sure noting is running by looking at process list
+$ progress -p                              # make sure nothing is running by looking at process list
 $ progress -r fr,de,en:quote               # queue up frpedia depedia and en-quotes
 $ progress -Lfr -a                         # check progress
 $ progress -Lde -a -Len:quote -a           # check progress
-$ progress -p                              # make sure noting is running by looking at process list
+$ progress -p                              # make sure nothing is running by looking at process list
 $ progress -Lfr -c -G -Lde -c -G           # combine and retrieve some files
 $ make WIKI_LANGUAGE=de install            # add fonts etc.
 $ make WIKI_LANGUAGE=de sim4               # run simulator to test

@@ -7,7 +7,7 @@ This tool chain is based on the following specific versions:
 # binutils-2.10.1
 
 The master Makefile will download the appropriate archives then patch and build the assembler, linker, compiler and associated utilities.  At present there is a problem if this is done on a 64 bit platform as the cross compiler will output 64 bit values which are unacceptable on the 32 bit MCU.  The recommendation is to use a 32 bit "Linux":http://www.linux.org/ host or a chrooted 32 bit Linux system to build the compiler.
-There is documentation in the source repository to show how to do this using schroot. 
+There is documentation in the source repository to show how to do this using schroot.
 
 h2. Build System
 
@@ -19,7 +19,7 @@ As mentioned above there is a master Makefile that is used to build all parts of
 </code>
 </pre>
 
-The _mahatma_ target builds the main wiki reader application program in samo-lib/mahatma.elf. This is copied to an SD card as KERNEL.ELF along with the data files created by the _index_, _parse_, _render_ and _combine_ targets from the source XML files.  The boot sequence described below will run this program. 
+The _mahatma_ target builds the main wiki reader application program in samo-lib/mahatma.elf. This is copied to an SD card as KERNEL.ELF along with the data files created by the _index_, _parse_, _render_ and _combine_ targets from the source XML files.  The boot sequence described below will run this program.
 
 
 h2. Boot Sequence
@@ -34,7 +34,7 @@ This will display the splash screen (or low battery screen) and check for serial
 
 h3. Overlay 1 (fileloader.c)
 
-This will load one of three files from the SD card depending on the code it receieve from the menu program A the time of writing these are:
+This will load one of three files from the SD card depending on the code it receives from the menu program A the time of writing these are:
 
 * no buttons pressed loads KERNEL.ELF - This is the normal situation
 * search pressed loads FORTH.ELF
@@ -55,14 +55,14 @@ The normal situation is for the boot sequence above to load the KERNEL.ELF progr
 
 The high level application is in the wiki-app directory
 
-Once the application is loaded it has full access to the system, the boot loader in the internal 8kB SRAM is overwritten and the SPI is switched to the SD card interface, and no further use is made of the the FLASH ROM or any of the boot code.  The application will use the internal SRAM to ost the suspend routine, to allow the SDRAM to remain in low power mode as much as possible to conserve the battery.
+Once the application is loaded it has full access to the system, the boot loader in the internal 8kB SRAM is overwritten and the SPI is switched to the SD card interface, and no further use is made of the the FLASH ROM or any of the boot code.  The application uses the internal SRAM to store the suspend routine, which allows the SDRAM to remain in low power mode as much as possible to conserve the battery.
 
-This means that any correctly cross-compiled application name KERNEL.ELF will be loaded an run without needing to update the FLASH, only a change of SD card containing it and its associated data files. 
+This means that any correctly cross-compiled application name KERNEL.ELF will be loaded an run without needing to update the FLASH, only a change of SD card containing it and its associated data files.
 
 
 h2. Test Programs
 
-There are some test programs also included on the standard SD card these come from the samo-lib/forth directory.  The Forth interpreter is written in "Forth":http://www.forth.org/ and cross compiled using "gforth"http://www.gnu.org/software/gforth/ using a meta-compiler included in the samo-lib/forth directory.  The test programs are all included in source form and are compiled by the FORTH.ELF program directly on the device.  A simple touch menu is included to select one of these programs, this lists up to  a maximum of one screen full of *.4MU.  
+There are some test programs also included on the standard SD card these come from the samo-lib/forth directory.  The Forth interpreter is written in "Forth":http://www.forth.org/ and cross compiled using "gforth"http://www.gnu.org/software/gforth/ using a meta-compiler included in the samo-lib/forth directory.  The test programs are all included in source form and are compiled by the FORTH.ELF program directly on the device.  A simple touch menu is included to select one of these programs, this lists up to  a maximum of one screen full of *.4MU.
 
 The *.4MU files usually just contain a few 'include filename.4th' lines followed by the word to run.
 

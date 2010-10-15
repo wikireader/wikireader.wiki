@@ -10,13 +10,13 @@ This process take several minutes.
 
 h2. Method 2 - Via SD Card and Boot Menu.
 
-This uses a serial terminal to access the boot menu and an SD Card containg two files:
+This uses a serial terminal to access the boot menu and an SD Card containing two files:
 * From samo-lib/flash the flash.elf program file.
 * From samo-lib/mbr the flash.rom 64kB FLASH image file.
 
 Boot with this card in the device, send space to interrupt and select the menu entry titled: "FLASH MBR" by typing the corresponding letter.
 
-This will load the flash.elf which will overwrite the flash with the contents of flash.rom and give an indication of sucess (or failure) both on the serial console and on the LCD display.
+This will load the flash.elf which will overwrite the flash with the contents of flash.rom and give an indication of success (or failure) both on the serial console and on the LCD display.
 
 This is much faster than Method 1, but failure (e.g. flashing an mbr that does not work) will require using Method 1
 

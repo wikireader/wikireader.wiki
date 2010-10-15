@@ -3,7 +3,7 @@
 The sequence of commands to build an image involves obtaining a wiki XML
 dump file and uncompressing it if necessary.  To start try using one of the sample files,
 three source XML files are normally required by this process, they are:
- 
+
 
 1. An XML file containing just one article describing the license for the data.
     * The file for Wikipedia data is in: `XML-Licenses/en/license.xml`
@@ -71,7 +71,7 @@ so there are some scripts to simplify this process. These are:
 
 * `scripts/Run` the primary script that runs on each machine to parameters to this script identify how many machines
 are in the set, the number of threads available and which machine of the set it is. The remainder of the command specifies which languages
-to process. 
+to process.
 
 * `scripts/progress`  an interface script to allow starting stopping and monitoring of the the set of running servers
 
@@ -81,7 +81,7 @@ and that a screen process is running on each server.
 * `scripts/StartScreen` used by the `progress` script to start a screen process on the servers.
 
 * `scripts/Copy` use by `progress` copy function to ensure that one of the servers has the complete set of files
-so that the `combine` operation as described in the previous section can be preformed.
+so that the `combine` operation as described in the previous section can be performed.
 
 * `scripts/AnalyseLog` this is run on each machine by `progress` to extract summary information from log files created
 by the running servers.  The log files are confusing to read since there are many parallel makes running on each server
@@ -104,16 +104,16 @@ In this case the "current directory" is the checked out wikireader directory.
 
 Each server has the following characteristics:
 
-* a hostnames that differ only in their numeric suffix e.g. render1, render2, ...
+* hostnames that differ only in their numeric suffix e.g. render1, render2, ...
 * the same user (currently `wr`) with ssh public key access form a separate control machine.
 * one of the machines designated as the `combine_host` this accumulates a full set of files so may need more disk space.
 * ssh public key access from all machines to the `combine_host`
-* each machine installed witth Ubuntu server plus all the relevant packages ie. `make requirements` must not produce missing packages errors.
-* each having a copy of the XML files and the symlinks installed (e.g. `progress -Len -x -Lja -x -Len:quote -x`) 
+* each machine installed with Ubuntu server plus all the relevant packages i.e. `make requirements` must not produce missing packages errors.
+* each having a copy of the XML files and the symlinks installed (e.g. `progress -Len -x -Lja -x -Len:quote -x`)
 * screen is running (`progress -N`)
 
 The configuration is in the `progress` script in a function called `set_farm()`.
-Here is one of the configurationsL
+Here is one of the configurations:
 
 ```sh
     combine_host="3"                           # suffix number of the host to to the combine process

@@ -16,13 +16,13 @@
 * init.app runs
 * All files are closed on return
 * One of three possible actions occurs depending on the value returned to the kernel:
-   * Power off 
-   * Reboot - eqivalent to power on reset
+   * Power off
+   * Reboot - equivalent to power on reset
    * Run: `init.app restart grifo-kernel`
 
 # Initial application: init.app
 * Reads a configuration file: init.ini
- * example line: 
+ * example line:
    `hello.ico : hello.app some test arguments`
 * if `auto-boot` was present the it unconditionally runs the first program
 * if not the first 9 items are displayed as a graphic menu

@@ -7,3 +7,4 @@ Welcome to the wikireader wiki!
 [[Structure Of SD Card]]
 [[Grifo kernel]]
 [[Building an Image]]
+[[Update SD Card from Compressed Images]]

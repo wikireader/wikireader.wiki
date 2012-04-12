@@ -47,7 +47,8 @@ h2. MicroSD card socket
 * Power controlled by MCU GPIO
 * A quick way to check a card is usable to copy the _calc.elf_ file
    from the previous card the new one, then hold the *History* Key
-   and power on.  If the caclulator shows the card is usable.
+   and power on.  If the caculator shows the card is usable.
+   (no need to erase the card for this check)
 
 h2. Three function keys
 * Connected to MCU keypad interface

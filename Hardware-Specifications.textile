@@ -45,6 +45,9 @@ h2. MicroSD card socket
 * Supports SD and SDHC cards (512MB, 2GB, 4GB, 8GB, 16GB)
 * Buffered connection to MCU SPI interface
 * Power controlled by MCU GPIO
+* A quick way to check a card is usable to copy the _calc.elf_ file
+   from the previous card the new one, then hold the *History* Key
+   and power on.  If the caclulator shows the card is usable.
 
 h2. Three function keys
 * Connected to MCU keypad interface

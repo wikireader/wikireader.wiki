@@ -5,6 +5,9 @@ search and random keys at power on; How can their ROMs be updated?
 
 **WARNING this can render the WikiReader un-bootable and unusable**
 
+**WARNING this can render the WikiReader un-bootable and unusable**
+
+
 * There is a program in the source code repository
   that can update the internal ROM, but this can be a risky operation
   and recovery will require a connection to the debug port to recover.

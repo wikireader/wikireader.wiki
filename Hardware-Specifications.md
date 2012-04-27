@@ -43,7 +43,15 @@
 * GPIO touch down indication
 
 ## MicroSD card socket
-* Supports SD and SDHC cards (512MB, 2GB, 4GB, 8GB, 16GB)
+* Supports SD and SDHC cards (512MB, 2GB, 4GB, 8GB)
+
+| Size | Mfg      | Class | Status         |
+| ---- | -------- | ----- | -------------- |
+| 16GB | Team     | 2     | OK             |
+| 16GB | Kingston | 4     | OK             |
+| 16GB | SanDisk  |       | Some work      |
+| 32GB |          |       | none tried yet |
+
 * Buffered connection to MCU SPI interface
 * Power controlled by MCU GPIO
 * A quick way to check a card is usable to copy the _calc.elf_ file

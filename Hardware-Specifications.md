@@ -42,7 +42,7 @@
 * Data sent via asynchronous serial protocol
 * GPIO touch down indication
 
-## MicroSD card socket
+## <a id="MicroSD" />MicroSD card socket
 * Supports SD and SDHC cards (512MB, 2GB, 4GB, 8GB)
 
 | Size | Mfg      | Class | Status         |

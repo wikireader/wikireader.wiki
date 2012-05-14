@@ -1,6 +1,8 @@
 ## Single language version
 
-All files are in the root directory of the SD card
+All files are in the root directory of the SD card in FAT32 format.
+
+(See also: [[Hardware Specifications#wiki-MicroSD]])
 
 ## Multiple Language Version
 

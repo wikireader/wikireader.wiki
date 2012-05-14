@@ -1,7 +1,10 @@
 # SD Cards
 
-There have bee problems reported with 16 GB cards, possibly this is due to power consumption in some cases.  One email I received has anothe possible explanation that the number of sectors is a problem,
+There have bee problems reported with 16 GB cards, possibly this is due to power consumption in some cases.  One email I received has another possible explanation that the number of sectors is a problem,
 FAT32 actually groups sectors into allocation units and these are then used for file storage.  So he reformatted the card with 64K allocation unit size.  The email is reproduce below with permission.
+
+(See also: [[Hardware Specifications#wiki-MicroSD]])
+
 
 ## Email received
 

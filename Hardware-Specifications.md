@@ -49,7 +49,7 @@
 | ---- | -------- | ----- | -------------- |
 | 16GB | Team     | 2     | OK             |
 | 16GB | Kingston | 4     | OK             |
-| 16GB | SanDisk  |       | Some work      |
+| 16GB | SanDisk  |       | Some work, see: [[SD Cards]] |
 | 32GB |          |       | none tried yet |
 
 * Buffered connection to MCU SPI interface

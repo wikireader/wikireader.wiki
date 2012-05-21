@@ -1,6 +1,8 @@
 # SD Cards
 
-There have bee problems reported with 16 GB cards, possibly this is due to power consumption in some cases.  One email I received has another possible explanation that the number of sectors is a problem,
+There have been problems reported with 16 GB cards, possibly this is due to power consumption in some cases.  Sometimes a different brand or class will function which might indicate compatibility problems with the SD card controller's implementation of the SPI protocol.  The WikiReader does not have a dedicated SD Card interface so must communicate with the Card entirely with SPI; processors with SD Card interface (e.g. PC, USB reader) use SPI only to switch the SD Card out of SPI mode. 
+
+One email I received has another possible explanation that the number of sectors is a problem,
 FAT32 actually groups sectors into allocation units and these are then used for file storage.  So he reformatted the card with 64K allocation unit size.  The email is reproduce below with permission.
 
 (See also: [[Hardware Specifications#wiki-MicroSD]])

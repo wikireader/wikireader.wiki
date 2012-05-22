@@ -44,16 +44,7 @@
 
 ## <a id="MicroSD" />MicroSD card socket
 * Supports SD and SDHC cards (512MB, 2GB, 4GB, 8GB)
-see: [[SD Cards]] for more details
-
-| Size | Mfg      | Class | Status              |
-| ---- | -------- | ----- | ------------------- |
-| 16GB | Team     | 2     | OK                  |
-| 16GB | Kingston | 4     | One OK, One Failure |
-| 16GB | SanDisk  |       | see: [[SD Cards]]   |
-| 16GB | G.Skill  | 6     | One OK              |
-| 32GB |          |       | none tried yet      |
-
+   16GB and above see: [[SD Cards]] for more details
 * Buffered connection to MCU SPI interface
 * Power controlled by MCU GPIO
 * A quick way to check a card is usable to copy the _calc.elf_ file

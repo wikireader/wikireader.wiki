@@ -8,3 +8,5 @@ Welcome to the wikireader wiki!
 [[Grifo kernel]]
 [[Building an Image]]
 [[Update SD Card from Compressed Images]]
+
+Problems with 16GB and above see: [[SD Cards]]

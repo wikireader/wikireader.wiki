@@ -22,6 +22,12 @@ FAT32 actually groups sectors into allocation units and these are then used for 
 
 (See also: [[Hardware Specifications#wiki-MicroSD]])
 
+## A Modified Kernel May Help
+
+Please try this modified kernel.elf an report back to if it solves the problem.
+
+[kernel.elf](http://wrmlbeta.s3.amazonaws.com/kernel.elf)
+
 
 ## Email received
 

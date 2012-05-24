@@ -24,9 +24,12 @@ FAT32 actually groups sectors into allocation units and these are then used for 
 
 ## A Modified Kernel May Help
 
-Please try this modified kernel.elf an report back to if it solves the problem.
+Please try this modified kernel.elf and report back as to whether it solves the problem or not.
 
 [kernel.elf](http://wrmlbeta.s3.amazonaws.com/kernel.elf)
+
+Hypothesis: some 16GB cards take longer to load, and the watchdog times out; modified kernel
+triggers the watchdog more frequently during file load.
 
 
 ## Email received

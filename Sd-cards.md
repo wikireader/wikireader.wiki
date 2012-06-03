@@ -6,7 +6,7 @@
 | Size | Mfg      | Class | Success | Fail |
 | ---- | -------- | ----- | ------- | ---- |
 | 16GB | Team     | 2     | 2       |      |
-| 16GB | Kingston | 4     | 1       | 2    |
+| 16GB | Kingston | 4     | 2       | 2    |  success with 64K allocation size
 | 16GB | SanDisk  |       | 1       | 4    |
 | 16GB | G.Skill  | 6     | 1       |      |
 | 16GB | Patriot  |       |         | 1    |

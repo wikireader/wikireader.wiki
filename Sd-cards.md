@@ -30,7 +30,7 @@ Please try this modified kernel.elf and report back as to whether it solves the 
 
 **This kernel is in the latest update**
 
-**Hypothesis**: some 16GB cards take longer to load, and the watchdog times out; modified kernel
+**Hypothesis**: some 16GB and 32GB cards take longer to load, and the watchdog times out; modified kernel
 triggers the watchdog more frequently during file load.
 
 This appears to be the correct explanation, only a small sample though, 3 previously non-booting

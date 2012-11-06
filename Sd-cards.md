@@ -10,7 +10,7 @@
 | 16GB | SanDisk  |       | 1       | 4    |
 | 16GB | G.Skill  | 6     | 1       |      |
 | 16GB | Patriot  |       |         | 1    |
-| 32GB |          |       | none tried yet |
+| 32GB | Zap Glider | 4     | 1     |      |  success with the modified kernel
 
 
 ## Description of the problem

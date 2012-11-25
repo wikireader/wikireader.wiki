@@ -80,6 +80,7 @@
 * RXD/TXD are set to 19200 8N1 by mbr
 * BAT- is not the same as VSS
 * Test pin spacing: 2mm centre to centre
+* Opening in case is 4.3 mm x 8.3 mm
 
 ## Dimensions
 * Width: 100 mm

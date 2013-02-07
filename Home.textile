@@ -10,3 +10,5 @@ Welcome to the wikireader wiki!
 [[Update SD Card from Compressed Images]]
 
 Problems with 16GB and above see: [[SD Cards]]
+
+Update downloaded file but cannot copy to micro SD card see: [[Manual Extraction with7 Zip]]

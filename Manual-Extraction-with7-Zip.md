@@ -20,6 +20,9 @@ First download and install the 7-Zip program from:
 This assumes the card is blank. otherwise select overwrite files
 during the 7-zip extraction.
 
+The downloaded files are in: `C:\wikireader\download` only the `base` packages end in `.7z`
+all the others end in `.7z.00N` (where N is a number)
+
 Use the 7-zip program to first select the to most recent **base**
 `base-20121207.7z` package then use the extract to extract this directly
 to the  card.  Once complete there will be many files in the

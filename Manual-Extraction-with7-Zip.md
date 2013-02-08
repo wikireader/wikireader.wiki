@@ -49,3 +49,9 @@ e.g. extracting `enpedia-20121001.7z.001` will result in an
 
 The card will be usable now, however if you have more packages
 downloaded you could extract the .001 files from each of these.
+
+# Screen captures
+
+* [AVI video of 7-Zip  Extraction](http://wrmlbeta.s3.amazonaws.com/wr.avi)
+* [Flash video of 7-Zip  Extraction](http://wrmlbeta.s3.amazonaws.com/wr.swf.html)
+* the above videos were made using [CamStudio](http://camstudio.org)

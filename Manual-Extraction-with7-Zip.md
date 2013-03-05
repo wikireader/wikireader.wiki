@@ -52,6 +52,4 @@ downloaded you could extract the .001 files from each of these.
 
 # Screen captures
 
-* [AVI video of 7-Zip  Extraction](http://wrmlbeta.s3.amazonaws.com/wr.avi)
-* [Flash video of 7-Zip  Extraction](http://wrmlbeta.s3.amazonaws.com/wr.swf.html)
-* the above videos were made using [CamStudio](http://camstudio.org)
+* http://www.youtube.com/watch?v=rSRwX8J3wv8 (made using [CamStudio](http://camstudio.org))

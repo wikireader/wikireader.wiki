@@ -77,7 +77,7 @@
 * BATT+/- for external 3 volt power supply
 * 3.3V is the internal regulated power rail, it could power a 3.3V RS232 converter chip
 * Do not inject power into the 3.3V Pin, it is output only
-* RXD/TXD are set to 19200 8N1 by mbr
+* RXD/TXD are set to 19200 8N1 by mbr. These pins are directly connected to CPU and are 3.3V signals with respect to the VSS pin. **Important Note** When using a USB to serial cable ensure that it is 3.3V (like the ones for Raspberry Pi); only connect RXD/TXD and VSS(GND) signals **Do NOT** connect VCC as this is usually 5V and will cause damage to the WikiReader.
 * BAT- is not the same as VSS
 * Test pin spacing: 2mm centre to centre
 * Opening in case is 4.3 mm x 8.3 mm

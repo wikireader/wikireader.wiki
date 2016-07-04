@@ -4,9 +4,9 @@ h1. The build process is documented in the following files
 
 h2. Notes
 
-# install these packages for building:<pre>apt-get install python-gd gawk gforth flex bison m4
-apt-get install netpbm qt4-qmake libqt4-dev wget
-apt-get install python-serial sqlite3 php5-cli python-dev</pre>
+# install these packages for building:<pre>apt install python-gd gawk gforth flex bison m4
+apt install netpbm qt4-qmake libqt4-dev wget
+apt install python-serial sqlite3 php5-cli python-dev</pre>
 # copy default configuration <pre>cp samo-lib/include/config.h-default samo-lib/include/config.h</pre>
 # edit samo-lib/include/config.h to remove // from the line:<pre>//#define BOARD_SAMO_V1 1</pre> so it looks like: <pre>#define BOARD_SAMO_V1 1</pre>
 # display the possible make targets with this command: <pre>make help</pre>
